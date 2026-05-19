@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RoboBuddy Code Tour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/tour.css" />
+  </head>
+  <body>
+    <main class="tour-shell">
+      <header class="tour-hero">
+        <div>
+          <p class="eyebrow">Keyboard-Guided Walkthrough</p>
+          <h1>Build RoboBuddy, one code idea at a time</h1>
+          <p>
+            Press <strong>Enter</strong>, <strong>D</strong>,
+            <strong>Space</strong>, or <strong>Right Arrow</strong> to move
+            through the code line by line. Click any code line to focus it.
+            Press <strong>A</strong> or <strong>Left Arrow</strong> to go back.
+          </p>
+        </div>
+        <a class="render-button" href="/">Show Render</a>
+      </header>
+
+      <section class="tour-board">
+        <aside class="step-rail" id="stepRail" aria-label="Code steps"></aside>
+
+        <article class="lesson-card">
+          <div class="lesson-topline">
+            <span id="counter">Step 1 of 1</span>
+            <span id="focusLabel">Focus</span>
+          </div>
+          <h2 id="stepTitle">Loading...</h2>
+          <p id="stepExplain"></p>
+
+          <div class="code-window">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <pre><code id="codeBlock"></code></pre>
+          </div>
+
+          <div class="line-note" id="lineNote">
+            Click a code line or press Enter to focus the next line.
+          </div>
+
+          <div class="tour-controls">
+            <button id="backButton" type="button">Back</button>
+            <button id="nextButton" type="button">Next</button>
+            <a href="/" class="secondary-render">Show Render</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/tour.js"></script>
+  </body>
+</html>

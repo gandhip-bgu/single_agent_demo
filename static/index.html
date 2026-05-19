@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RoboBuddy Single-Agent Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage">
+        <div class="robot-card" aria-label="Robot picture">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <img src="/static/robot.svg" alt="A smiling robot assistant" />
+        </div>
+
+        <div class="intro">
+          <p class="eyebrow">Single-Agent System</p>
+          <h1>RoboBuddy</h1>
+          <p>
+            Speak with Whispr Flow or type directly. Press Enter and watch one
+            backend agent respond, then use its only tool: text-to-speech.
+          </p>
+          <div class="intro-actions">
+            <a href="/tour">Code Tour</a>
+            <a href="#messageInput">Try Agent</a>
+          </div>
+          <div class="status" id="status">Checking backend...</div>
+        </div>
+      </section>
+
+      <section class="command-deck" aria-label="Agent command area">
+        <form id="agentForm" class="command-form">
+          <label for="messageInput">Ask the agent</label>
+          <div class="command-row">
+            <textarea
+              id="messageInput"
+              name="message"
+              rows="3"
+              autocomplete="off"
+              placeholder='Try: "How do I develop an agent like this?"'
+              required
+            ></textarea>
+            <button type="submit">Enter</button>
+          </div>
+          <p class="hint">
+            Tip: dictate with Whispr Flow, then press Enter. Use Shift + Enter
+            for a new line.
+          </p>
+        </form>
+
+        <div class="last-command" id="lastCommand">
+          Waiting for the first command.
+        </div>
+
+        <article class="response-card">
+          <div class="response-header">
+            <span>Agent Output</span>
+            <span id="toolBadge">Tool idle</span>
+          </div>
+          <div id="responseOutput" class="response-output">
+            Ask RoboBuddy something. If you ask how to build an agent like this,
+            it will explain the strategy and show code.
+          </div>
+        </article>
+
+        <div class="audio-box">
+          <span>Robot voice</span>
+          <audio id="audio" controls></audio>
+        </div>
+
+        <details class="trace-box">
+          <summary>Show agent/tool trace</summary>
+          <pre id="trace">No tool calls yet.</pre>
+        </details>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
